@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Art Gallery</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="hero">
+      <p class="tag">Creative Board</p>
+      <h1>Art Gallery</h1>
+    </header>
+
+    <table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Title</th>
+</tr>
+</thead>
+
+<tbody id="userTable"></tbody>
+</table>
+
+<script>
+fetch("/data")
+  .then(res => res.json())
+  .then(data => {
+    let table = document.getElementById("userTable");
+
+    data.forEach(p => {
+      table.innerHTML += `
+        <tr>
+          <td><img src="${p.img}" alt="${p.title}" width="100"></td>
+          <td>${p.title}</td>
+        </tr>
+      `;
+    });
+  })
+  .catch(err => console.log(err));
+</script>
+
+  </body>
+</html>
